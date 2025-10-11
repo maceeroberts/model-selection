@@ -1,0 +1,116 @@
+---
+title: "<center>Proportion of Vibratos of Neotropical Bird</center>"
+author: "<center>M. Roberts; October 3, 2025</center>"
+output: 
+   html_document:
+     toc: true
+     toc_float: true
+     css: style.css
+---
+
+# Introduction
+<div style="text-align: center;">
+  <img src="bb_grassquit.jpg"/>
+  <img src="distribution_range.jpg"/>
+</div>
+
+<div style="color: midnightblue; font-family: georgia; font-size: 16px;">
+This dataset collected blue-black grassquit songs, which are Neotropical birds as seen in the figure above (Silva-Jr et al. 2021). Several song measures were recorded but decided to focus my attention on proportion of vibratos. In my comparison models, I looked at multiple predictors such as latitude, temperature seasonality, precipitation seasonality, and bird richness. 
+
+**Proportion of Vibratos:** number of vibratos/number of components
+
+**Temperature Seasonality:** amount of variation in temp. across the year (SD of monthly mean x 100; WolrdClim)
+
+**Precipitation Seasonality:** how variable rainfall is throughout the year ((SD monthly precip./mean monthly precip.) x 100; WorldClim)
+</div>
+
+<br><br>
+
+```{r setup, include=FALSE}
+#install.packages("patchwork")
+#install.packages("MuMIn")
+#install.packages("olsrr")
+knitr::opts_chunk$set(echo = TRUE)
+library(ggplot2)
+library(dplyr)
+library(patchwork)
+library(MuMIn)
+library(olsrr)
+library(kableExtra)
+options(na.action = "na.fail")
+song_comp <- read.csv("Song_components.csv")
+song_comp <- subset(song_comp, select = -c(X, recording_id, n_components, n_components_rounded_1, n_components_rounded_2, n_vibratos_rounded,                                               lon, lon_mod, hemisphere, recordist, source, year, file_format, file_type))
+
+
+song_comp <- song_comp %>%
+             mutate(across(where(is.numeric), ~ round(.x, 2)))
+```
+
+# Colinearity
+```{r Check Co-linearity, message=FALSE, warning=FALSE}
+
+head(song_comp)
+
+pairs(song_comp[,2:5], lower.panel = NULL)
+
+corr.matrix <- cor(song_comp[,2:5])
+round(corr.matrix, 2)
+```
+
+
+[As you can see, there is no colinearity among any of the variables. Let's observe some added variable plots.]{style="color:midnightblue; font-family:georgia;"} 
+```{r All Parameters Model, message=FALSE, warning=FALSE}
+
+song_comp_all <- lm(proportion_vibratos ~ lat + temp_seas_2.5 + prec_seas_2.5 + bird_richness, data = song_comp)
+olsrr::ols_plot_added_variable(song_comp_all)
+
+```
+<br><br>
+<br><br>
+
+
+# Model Selection
+[Now, we are going to run a model selection table, starting off with the global model. After the global model, I will specifically look at models with a delta AIC <5.]{style="color:midnightblue; font-family:georgia;"}
+```{r Model Selection Tables, message=FALSE, warning=FALSE}
+
+results <- MuMIn::dredge(song_comp_all)
+results
+
+subset(results, delta <5)
+
+MuMIn::sw(results)
+```
+[As you can see, the top model includes latitude and temperature seasonality with a delta AIC of 0. Any models within 2 AIC can be used as well. This would include models 15 and 12. I also ran a sum of weights and observed that latitude and temperature seasonality were the two useful predictors.]{style="color:midnightblue; font-family:georgia;"}
+
+<br><br>
+
+# Figure
+[Let's visualize the predictors that were most useful for proportions of vibratos.]{style="color:midnightblue; font-family:georgia;"}
+```{r Graphs, message=FALSE, warning=FALSE}
+
+graph1 <- ggplot(song_comp, aes(lat, proportion_vibratos, colour = temp_seas_2.5)) +
+            geom_point(size=3) +
+            geom_smooth(method="lm", color = "black") +
+            scale_colour_gradientn(colors = rainbow(10, rev=TRUE)) +
+            labs(
+               x = "Latitude (°)",
+               y = "Proportion of Vibratos",
+               colour = "Temp Seasonality"
+            ) +
+            theme_minimal(base_size = 14) +
+            theme(panel.grid = element_blank(),
+                  axis.line = element_line(color = "black"))
+
+graph1
+
+
+```
+
+
+
+
+
+
+
+
+

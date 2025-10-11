@@ -1,0 +1,96 @@
+
+/* ==============================
+   TITLE, AUTHOR, DATE STYLING
+============================== */
+.title {
+  color: midnightblue;
+  font-family: Georgia, serif;
+  font-weight: bold;
+  font-size: 34px;
+}
+
+h4.author {
+  color: steelblue;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  margin-top: 0;
+}
+
+h4.date {
+  color: steelblue;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  margin-top: 0;
+}
+
+/* ==============================
+   SECTION HEADINGS
+============================== */
+.section h1 {
+  font-size: 2.2em;
+  color: steelblue;
+  font-family: Georgia, serif;
+}
+
+/* ==============================
+   TABLE OF CONTENTS (TOC)
+============================== */
+.tocify {
+  font-family: Georgia, serif;
+  font-size: 100%;
+  color: steelblue;
+  background-color: midnightblue;
+  padding: 10px;
+  width: 50%;
+}
+
+.tocify a {
+  color: steelblue;
+  text-decoration: none;
+}
+
+.tocify-wrapper {
+  width: 180px !important; /* Shrinks the TOC so main text has more space */
+}
+
+/* ==============================
+   MAIN CONTAINER
+============================== */
+.main-container {
+  max-width: 100% !important; /* Ensures page content uses full width */
+}
+
+/* Fix for MuMIn::dredge() output printed inside <pre> */
+pre, pre.r, .r-output, .verbatim {
+  overflow-x: auto !important;
+  white-space: pre !important;
+  font-family: monospace;
+  font-size: 90%;
+}
+
+/* Make printed text outputs scrollable if too wide */
+table th, table td {
+  white-space: nowrap !important; /* keeps all table cells on one line */
+}
+
+/* Let the table overflow horizontally if it gets too wide */
+table {
+  overflow-x: auto !important;
+  display: block;
+  width: 100% !important;
+}
+
+body {
+  max-width: 1200px;   /* controls total width */
+  margin: auto;       /* centers the content */
+  padding: 20px;      /* space inside */
+}
+
+.table {
+  width: 100% !important;
+  table-layout: auto;
+  font-size: 90%;  /* slightly smaller text to fit */
+  overflow-x: auto;
+  display: block;
+  white-space: nowrap; /* keeps columns side-by-side */
+}
